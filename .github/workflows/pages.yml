@@ -30,8 +30,17 @@ jobs:
       - name: Check static site links
         run: ruby scripts/check_site.rb site
 
+      - name: Check JavaScript syntax and feature grouping
+        run: |
+          node --check site/assets/app.js
+          node --check site/assets/reference-examples.js
+          node --check site/assets/legacy-reference.js
+          node --check site/assets/raid-catalog.js
+          node --check site/assets/raid-journal.js
+          node --test test/*.test.cjs
+
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
     needs: validate
     runs-on: ubuntu-latest
     permissions:
@@ -46,7 +55,13 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Configure Pages
+        id: pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+
+      - name: Resolve nested 404 links for the Pages site
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: node scripts/prepare_404.cjs site/404.html "$SITE_URL"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4

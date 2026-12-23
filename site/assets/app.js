@@ -13,6 +13,69 @@ const elements = {
   serverFilter: document.querySelector('#server-filter')
 };
 
+const documentationBase = elements.documentation.getAttribute('data-documentation-base') || '';
+
+// Reviewed stable keys keep presentation grouping independent of exported names.
+const gameFeatureGroups = [
+  { name: 'Kingshot', commands: ['kingshot'], keys: [
+    'kingshot-quick-guides', 'kingshot-canonical-placements', 'kingshot-arena-reminders',
+    'kingshot-gathering-reminders', 'kingshot-gift-codes', 'kingshot-limited-guides'
+  ] },
+  { name: 'World of Warcraft', commands: ['wow'], keys: ['wow-dungeon-signups'] }
+];
+
+const automatedFeatureBuckets = [
+  { name: 'Community', categories: ['Community'] },
+  { name: 'Events & Reminders', categories: ['Events'] },
+  { name: 'Entertainment', categories: ['Entertainment', 'Games', 'Link Embeds'] }
+];
+
+function bucketName(feature) {
+  return automatedFeatureBuckets.find((bucket) => bucket.categories.includes(feature.category))?.name || feature.category;
+}
+
+function bucketAutomatedFeatures(features) {
+  const names = [...automatedFeatureBuckets.map((bucket) => bucket.name),
+    ...features.map(bucketName)];
+  return [...new Set(names)].map((name) => ({
+    name, features: features.filter((feature) => bucketName(feature) === name)
+  })).filter((bucket) => bucket.features.length);
+}
+
+function automatedFeatureSections(features) {
+  return bucketAutomatedFeatures(features).map((bucket) => {
+    const section = element('section', { className: 'game-feature-group' });
+    section.append(element('h3', { className: 'game-feature-title' }, bucket.name),
+      featureCards(bucket.features, 'h4', true));
+    return section;
+  });
+}
+
+// Keep the stable server key and support exports using the former alias.
+function displayServerName(value) {
+  return value === 'NoActualPlan#2496' ? 'NotActualHuman#2496' : value;
+}
+
+function featureTitle(feature) {
+  return feature.name.replace(/\b[a-z]+/g, (word, index) => {
+    if (index && ['and', 'of', 'the', 'to', 'for', 'on'].includes(word)) return word;
+    return word[0].toUpperCase() + word.slice(1);
+  });
+}
+
+function gameForCommand(command) {
+  return gameFeatureGroups.find((game) => game.commands.includes(command.path));
+}
+
+function groupAutomaticFeatures(features) {
+  const games = gameFeatureGroups.map((group) => ({
+    name: group.name,
+    features: group.keys.flatMap((key) => features.filter((feature) => feature.key === key))
+  })).filter((group) => group.features.length);
+  const gameKeys = new Set(gameFeatureGroups.flatMap((group) => group.keys));
+  return { general: features.filter((feature) => !gameKeys.has(feature.key)), games };
+}
+
 let commands = [];
 let automaticFeatures = [];
 let documentationVersion = '';
@@ -93,7 +156,7 @@ function serverPills(command) {
 
     const pill = element('span', { className: 'server-pill' });
     pill.append(
-      element('img', { src: server.icon, alt: '', width: '22', height: '22', loading: 'lazy', 'aria-hidden': 'true' }),
+      element('img', { src: `${documentationBase}${server.icon}`, alt: '', width: '22', height: '22', loading: 'lazy', 'aria-hidden': 'true' }),
       element('span', {}, server.alias)
     );
     pills.append(pill);
@@ -130,7 +193,7 @@ function tagList(command) {
 
   tags.append(element('p', { className: 'tag-title' }, 'Availability:'));
   const availabilityList = element('ul');
-  availabilityList.append(element('li', {}, command.availability));
+  availabilityList.append(element('li', {}, displayServerName(command.availability)));
   tags.append(availabilityList);
   return tags;
 }
@@ -170,6 +233,7 @@ function methodDetail(command) {
 
   const parameters = parameterList(command);
   if (parameters) section.append(parameters);
+  section.append(...exampleSections('commands', command.path, 'h4'));
   return section;
 }
 
@@ -197,9 +261,32 @@ function sectionHeading(text) {
   return element('h2', { className: 'section-title' }, text);
 }
 
+function exampleSections(kind, key, headingTag = 'h2') {
+  const examples = referenceExamples.filter((example) => example[kind].includes(key));
+  if (!examples.length) return [];
+
+  const section = element('section', { className: 'doc-section example-section' });
+  section.append(element(headingTag, { className: 'section-title' }, examples.length === 1 ? 'Example' : 'Examples'));
+  section.append(element('p', { className: 'example-context' },
+    'Captured examples may show server-specific bot names and older message text. Open an image to view it at full size.'));
+  examples.forEach((example) => {
+    const figure = element('figure', { className: 'reference-example' });
+    const src = `${documentationBase}${example.src}`;
+    const link = element('a', { href: src, target: '_blank', rel: 'noopener noreferrer',
+      'aria-label': `Open ${example.title} image at full size (new tab)` });
+    link.append(element('img', { src, alt: example.alt, width: example.width, height: example.height,
+      loading: 'lazy', decoding: 'async' }));
+    const caption = element('figcaption');
+    caption.append(element('strong', {}, example.title), element('p', {}, example.caption));
+    figure.append(link, caption);
+    section.append(figure);
+  });
+  return [section];
+}
+
 function renderFamily(command) {
-  const objectKind = command.type === 'chat_input' ? 'Command family' : 'App interaction';
-  document.title = `${command.name} · Ulfgar Bot Reference`;
+  const objectKind = command.type === 'chat_input' ? 'Command Family' : 'App Interaction';
+  document.title = `${command.name} · Ulfgar-Bot Reference`;
   elements.breadcrumb.replaceChildren(
     element('a', { href: indexUrl(), 'data-documentation-route': '' }, 'Index'),
     document.createTextNode(' » '),
@@ -209,7 +296,7 @@ function renderFamily(command) {
   const header = element('header', { className: 'object-header' });
   header.append(element('p', { className: 'object-kind' }, objectKind));
   header.append(element('h1', {}, command.name));
-  header.append(element('p', { className: 'defined-in' }, `${command.category} · ${command.availability}`));
+  header.append(element('p', { className: 'defined-in' }, `${command.category} · ${displayServerName(command.availability)}`));
   header.append(serverPills(command));
 
   const overview = element('section', { className: 'doc-section' });
@@ -226,30 +313,30 @@ function renderFamily(command) {
   details.append(sectionHeading(`${label} Details`));
   documentedCommands.forEach((subcommand) => details.append(methodDetail(subcommand)));
 
-  elements.documentation.replaceChildren(header, overview, summary, details);
+  elements.documentation.replaceChildren(header, overview, ...exampleSections('commands', command.path), summary, details);
 }
 
 function renderFeature(feature) {
-  document.title = `${feature.name} · Ulfgar Bot Reference`;
+  document.title = `${featureTitle(feature)} · Ulfgar-Bot Reference`;
   elements.breadcrumb.replaceChildren(
     element('a', { href: indexUrl(), 'data-documentation-route': '' }, 'Index'),
     document.createTextNode(' » '),
-    element('span', {}, `Automatic feature: ${feature.name}`)
+    element('span', {}, `Automated Feature: ${featureTitle(feature)}`)
   );
 
   const header = element('header', { className: 'object-header' });
-  header.append(element('p', { className: 'object-kind' }, 'Automatic feature'));
-  header.append(element('h1', {}, feature.name));
-  header.append(element('p', { className: 'defined-in' }, `${feature.category} · ${feature.availability}`));
+  header.append(element('p', { className: 'object-kind' }, 'Automated Feature'));
+  header.append(element('h1', {}, featureTitle(feature)));
+  header.append(element('p', { className: 'defined-in' }, gameFeatureGroups.some((game) => game.keys.includes(feature.key)) ? displayServerName(feature.availability) : `${feature.category} · ${displayServerName(feature.availability)}`));
   header.append(serverPills(feature));
 
   const overview = element('section', { className: 'doc-section' });
   overview.append(sectionHeading('Overview'), element('p', {}, feature.description));
 
   const behavior = element('section', { className: 'doc-section' });
-  behavior.append(sectionHeading('What to expect'), element('p', {}, feature.details));
+  behavior.append(sectionHeading('What to Expect'), element('p', {}, feature.details));
 
-  elements.documentation.replaceChildren(header, overview, behavior);
+  elements.documentation.replaceChildren(header, overview, behavior, ...exampleSections('features', feature.key));
 }
 
 function commandGroups() {
@@ -259,15 +346,15 @@ function commandGroups() {
       .filter((command) => command.type !== 'chat_input' && commandMatchesServer(command))
       .sort(alphabetically),
     commandFamilies: commands
-      .filter((command) => command.type === 'chat_input' && commandMatchesServer(command))
+      .filter((command) => command.type === 'chat_input' && !gameForCommand(command) && commandMatchesServer(command))
   };
 }
 
-function familyCards(group) {
+function familyCards(group, headingTag = 'h3') {
   const index = element('div', { className: 'family-index' });
   group.forEach((command) => {
     const card = element('article', { className: 'family-index-item' });
-    const heading = element('h3');
+    const heading = element(headingTag);
     const commandCount = command.subcommands.length || 1;
     heading.append(element('a', { href: familyUrl(command.path), 'data-documentation-route': '' }, command.name));
     card.append(heading, element('p', {}, command.description));
@@ -279,12 +366,12 @@ function familyCards(group) {
 }
 
 function renderIndex() {
-  document.title = 'Ulfgar Bot Reference';
+  document.title = 'Ulfgar-Bot Reference';
   elements.breadcrumb.replaceChildren(element('span', {}, 'Reference Index'));
 
   const header = element('header', { className: 'object-header' });
-  header.append(element('p', { className: 'object-kind' }, 'Reference index'));
-  header.append(element('h1', {}, 'Ulfgar Bot Reference'));
+  header.append(element('p', { className: 'object-kind' }, 'Reference Index'));
+  header.append(element('h1', {}, 'Ulfgar-Bot Reference'));
   const selectedServer = serverAliases.get(elements.serverFilter.value);
   const indexContext = selectedServer ? `${documentationVersion} · Available on ${selectedServer.alias}` : documentationVersion;
   header.append(element('p', { className: 'defined-in' }, indexContext));
@@ -299,7 +386,7 @@ function renderIndex() {
 
   const commandSection = element('section', { className: 'doc-section prose' });
   commandSection.append(
-    sectionHeading('Command Families'),
+    sectionHeading('General Commands'),
     element('p', {}, 'Each family groups related slash commands. Choose a family to see its subcommands, permissions, options, choices, and limits.'),
     familyCards(commandFamilies)
   );
@@ -307,48 +394,104 @@ function renderIndex() {
   const matchingFeatures = automaticFeatures.filter((feature) => featureMatchesServer(feature));
   const featureSection = element('section', { className: 'doc-section prose' });
   featureSection.append(
-    sectionHeading('Automatic Features'),
+    sectionHeading('Automated Features'),
     element('p', {}, 'These features respond to messages, publish scheduled posts, or maintain community information without requiring a slash command.'),
-    featureCards(matchingFeatures)
+    ...automatedFeatureSections(groupAutomaticFeatures(matchingFeatures).general)
   );
-  elements.documentation.replaceChildren(header, interactionSection, commandSection, featureSection);
+  elements.documentation.replaceChildren(header, interactionSection, commandSection, featureSection,
+    ...automaticFeatureSections(matchingFeatures));
 }
 
-function featureCards(features) {
+function automaticFeatureSections(features) {
+  const games = gameFeatureGroups.map((game) => ({
+    ...game,
+    features: game.keys.flatMap((key) => features.filter((feature) => feature.key === key)),
+    families: commands.filter((command) => game.commands.includes(command.path) && commandMatchesServer(command))
+  })).filter((game) => game.features.length || game.families.length);
+  if (!games.length) return [];
+  const section = element('section', { className: 'doc-section prose' });
+  section.append(sectionHeading('Gaming Automation'));
+  games.forEach((game) => {
+    const group = element('section', { className: 'game-feature-group' });
+    group.append(element('h3', { className: 'game-badge' }, game.name));
+    if (game.families.length) group.append(familyCards(game.families, 'h4'));
+    if (game.features.length) group.append(featureCards(game.features, 'h4', true));
+    section.append(group);
+  });
+  return [section];
+}
+
+function featureCards(features, headingTag = 'h3', gaming = false) {
   const index = element('div', { className: 'family-index' });
   features.forEach((feature) => {
     const card = element('article', { className: 'family-index-item' });
-    const heading = element('h3');
-    heading.append(element('a', { href: featureUrl(feature.key), 'data-documentation-route': '' }, feature.name));
+    const heading = element(headingTag);
+    heading.append(element('a', { href: featureUrl(feature.key), 'data-documentation-route': '' }, featureTitle(feature)));
     card.append(heading, element('p', {}, feature.description));
     card.append(serverPills(feature));
-    card.append(element('small', {}, feature.category));
+    if (!gaming) card.append(element('small', {}, feature.category));
     index.append(card);
   });
   return index;
 }
 
-function appendNavigationGroup(title, group, normalizedQuery, selected) {
-  const matchingCommands = group.filter((command) => {
-    const searchable = [command.name, command.category, command.description, ...command.subcommands.map((item) => item.name)]
-      .join(' ').toLowerCase();
-    return !normalizedQuery || searchable.includes(normalizedQuery);
+// In-memory only: preserve user choices through route/filter rerenders.
+const navigationExpansion = new Map();
+
+function navigationDisclosure(key, className, selected, query) {
+  const disclosure = element('details', { className, 'data-navigation-group': key });
+  if (query || selected || navigationExpansion.get(key)) disclosure.setAttribute('open', '');
+  disclosure.addEventListener('toggle', () => {
+    if (!query && disclosure.isConnected) navigationExpansion.set(key, disclosure.open);
   });
+  return disclosure;
+}
+
+function commandSearchText(command) {
+  return [command.name, command.description, ...(command.options || []).flatMap((option) => [option.name, option.description])]
+    .join(' ').toLowerCase();
+}
+
+function commandMatchesQuery(command, query) {
+  const game = gameForCommand(command);
+  return !query || [commandSearchText(command), command.category, game?.name, game ? 'Gaming Automation' : '',
+    ...command.subcommands.map(commandSearchText)].join(' ').toLowerCase().includes(query);
+}
+
+function appendNavigationGroup(title, group, normalizedQuery, selected, target = elements.familyList) {
+  const matchingCommands = group.filter((command) => commandMatchesQuery(command, normalizedQuery));
   if (!matchingCommands.length) return;
 
-  elements.familyList.append(element('li', { className: 'nav-group-title' }, title));
+  if (title) target.append(element('li', { className: 'nav-group-title' }, title));
   matchingCommands.forEach((command) => {
     const item = element('li');
     const link = element('a', { href: familyUrl(command.path), 'data-documentation-route': '' });
     if (command.path === selected) link.setAttribute('aria-current', 'page');
     link.append(element('span', { className: 'family-name' }, command.name));
-    link.append(element('small', {}, command.category));
-    item.append(link);
+    if (!gameForCommand(command)) link.append(element('small', {}, command.category));
+    let container = item;
+    if (command.subcommands.length) {
+      container = navigationDisclosure(`family:${command.path}`, 'command-disclosure', command.path === selected, normalizedQuery);
+      const summary = element('summary', { className: 'navigation-disclosure' });
+      summary.append(element('span', { className: 'family-name' }, command.name));
+      if (!gameForCommand(command)) summary.append(element('small', {}, command.category));
+      if (command.path === selected) summary.setAttribute('aria-current', 'page');
+      container.append(summary);
+      item.append(container);
+    }
+    if (command.subcommands.length) {
+      link.replaceChildren(document.createTextNode('Overview'));
+      link.className = 'family-overview-link';
+    }
+    container.append(link);
 
     if (command.subcommands.length) {
       const children = element('ul', { className: 'subcommand-list' });
-      command.subcommands.forEach((subcommand) => {
-        const child = element('li');
+      const matchingChildren = command.subcommands.filter((child) => !normalizedQuery ||
+        commandSearchText(command).includes(normalizedQuery) || commandSearchText(child).includes(normalizedQuery));
+      (matchingChildren.length ? matchingChildren : command.subcommands).forEach((subcommand) => {
+        const child = element('li', normalizedQuery && commandSearchText(subcommand).includes(normalizedQuery)
+          ? { className: 'search-match' } : {});
         child.append(
           element(
             'a',
@@ -358,29 +501,75 @@ function appendNavigationGroup(title, group, normalizedQuery, selected) {
         );
         children.append(child);
       });
-      item.append(children);
+      container.append(children);
     }
-    elements.familyList.append(item);
+    target.append(item);
+  });
+}
+
+function featureNavigationItems(features, selected, gaming = false) {
+  return features.map((feature) => {
+    const item = element('li');
+    const link = element('a', { href: featureUrl(feature.key), 'data-documentation-route': '' });
+    if (feature.key === selected) link.setAttribute('aria-current', 'page');
+    link.append(element('span', { className: 'family-name' }, featureTitle(feature)));
+    if (!gaming) link.append(element('small', {}, feature.category));
+    item.append(link);
+    return item;
   });
 }
 
 function appendFeatureNavigation(normalizedQuery, selected) {
   const matchingFeatures = automaticFeatures.filter((feature) => {
-    const searchable = [feature.name, feature.category, feature.description, feature.details].join(' ').toLowerCase();
+    const gameName = gameFeatureGroups.find((group) => group.keys.includes(feature.key))?.name || '';
+    const aliases = gameName ? `Gaming Automation ${gameName === 'World of Warcraft' ? 'WoW' : ''}` : '';
+    const searchable = [feature.name, feature.category, feature.description, feature.details, gameName, aliases, bucketName(feature)]
+      .join(' ').toLowerCase();
     return featureMatchesServer(feature) && (!normalizedQuery || searchable.includes(normalizedQuery));
   });
-  if (!matchingFeatures.length) return;
 
-  elements.familyList.append(element('li', { className: 'nav-group-title' }, 'Automatic features'));
-  matchingFeatures.forEach((feature) => {
-    const item = element('li');
-    const link = element('a', { href: featureUrl(feature.key), 'data-documentation-route': '' });
-    if (feature.key === selected) link.setAttribute('aria-current', 'page');
-    link.append(element('span', { className: 'family-name' }, feature.name));
-    link.append(element('small', {}, feature.category));
-    item.append(link);
-    elements.familyList.append(item);
+  const { general, games } = groupAutomaticFeatures(matchingFeatures);
+  if (general.length) {
+    elements.familyList.append(element('li', { className: 'nav-group-title' }, 'Automated Features'));
+    bucketAutomatedFeatures(general).forEach((bucket) => {
+      const item = element('li');
+      const disclosure = navigationDisclosure(`bucket:${bucket.name}`, 'automated-feature-disclosure',
+        bucket.features.some((feature) => feature.key === selected), normalizedQuery);
+      disclosure.append(element('summary', { className: 'navigation-disclosure' }, bucket.name));
+      const children = element('ul', { className: 'game-feature-list' });
+      children.append(...featureNavigationItems(bucket.features, selected, true));
+      disclosure.append(children);
+      item.append(disclosure);
+      elements.familyList.append(item);
+    });
+  }
+  gameFeatureGroups.forEach((game) => {
+    if (!games.some((entry) => entry.name === game.name)) games.push({ name: game.name, features: [] });
   });
+  const visibleGames = games.map((game) => ({ ...game, families: commands.filter((command) =>
+    gameForCommand(command)?.name === game.name && commandMatchesServer(command) &&
+    commandMatchesQuery(command, normalizedQuery))
+  })).filter((game) => game.features.length || game.families.length);
+  if (visibleGames.length) {
+    elements.familyList.append(element('li', { className: 'nav-group-title' }, 'Gaming Automation'));
+    const gameItem = element('li', { className: 'nav-game-automation' });
+    const gameList = element('ul', { className: 'game-feature-list' });
+    visibleGames.forEach((game) => {
+      const item = element('li');
+      const disclosure = navigationDisclosure(`game:${game.name}`, 'game-disclosure',
+        game.features.some((feature) => feature.key === selected) ||
+        game.families.some((command) => command.path === selectedFamilyPath()), normalizedQuery);
+      disclosure.append(element('summary', { className: 'navigation-disclosure' }, game.name));
+      const features = element('ul', { className: 'game-feature-list' });
+      appendNavigationGroup('', game.families, normalizedQuery, selectedFamilyPath(), features);
+      features.append(...featureNavigationItems(game.features, selected, true));
+      disclosure.append(features);
+      item.append(disclosure);
+      gameList.append(item);
+    });
+    gameItem.append(gameList);
+    elements.familyList.append(gameItem);
+  }
 }
 
 function populateServerFilter() {
@@ -401,8 +590,8 @@ function renderNavigation(query = '') {
   const normalizedQuery = query.trim().toLowerCase();
   elements.familyList.replaceChildren();
   const { appInteractions, commandFamilies } = commandGroups();
-  appendNavigationGroup('App interactions', appInteractions, normalizedQuery, selectedFamily);
-  appendNavigationGroup('Command families', commandFamilies, normalizedQuery, selectedFamily);
+  appendNavigationGroup('App Interactions', appInteractions, normalizedQuery, selectedFamily);
+  appendNavigationGroup('General Commands', commandFamilies, normalizedQuery, selectedFamily);
   appendFeatureNavigation(normalizedQuery, selectedFeature);
 }
 
@@ -413,9 +602,11 @@ function renderNavigationAtCurrentScroll(query = elements.search.value) {
 }
 
 function renderCurrentRoute() {
+  const server = selectedServerKey();
+  elements.serverFilter.value = serverAliases.has(server) && server !== 'all-installed-servers' ? server : '';
   const selected = selectedFamilyPath();
   const command = commands.find((candidate) => candidate.path === selected);
-  if (selected && !command) throw new Error(`unknown command family: ${selected}`);
+  if (selected && !command && selected !== 'bear_trap') throw new Error(`unknown command family: ${selected}`);
 
   const selectedFeature = selectedFeatureKey();
   const feature = automaticFeatures.find((candidate) => candidate.key === selectedFeature);
@@ -425,7 +616,7 @@ function renderCurrentRoute() {
   if (command && commandMatchesServer(command)) renderFamily(command);
   else if (feature && featureMatchesServer(feature)) renderFeature(feature);
   else {
-    if (command || feature) {
+    if (selected || feature) {
       const url = new URL(window.location.href);
       url.searchParams.delete('family');
       url.searchParams.delete('feature');
@@ -469,8 +660,8 @@ function closeNavigation() {
 async function loadDocumentation() {
   try {
     const [commandResponse, featureResponse] = await Promise.all([
-      fetch('data/commands.json'),
-      fetch('data/features.json')
+      fetch(`${documentationBase}data/commands.json`),
+      fetch(`${documentationBase}data/features.json`)
     ]);
     if (!commandResponse.ok) throw new Error(`command data returned ${commandResponse.status}`);
     if (!featureResponse.ok) throw new Error(`automatic-feature data returned ${featureResponse.status}`);
@@ -485,11 +676,11 @@ async function loadDocumentation() {
 
     commands = data.commands;
     automaticFeatures = featureData.features;
-    serverAliases = new Map(data.server_aliases.map((server) => [server.key, server]));
+    serverAliases = new Map(data.server_aliases.map((server) => [server.key, { ...server, alias: displayServerName(server.alias) }]));
     populateServerFilter();
     documentationVersion = data.generated_from;
     elements.navVersion.textContent = documentationVersion;
-    elements.footerVersion.textContent = `Ulfgar Bot documentation · ${documentationVersion}`;
+    elements.footerVersion.textContent = `Ulfgar-Bot documentation · ${documentationVersion}`;
     renderNavigation();
 
     renderCurrentRoute();
@@ -513,25 +704,35 @@ elements.serverFilter.addEventListener('change', () => {
   if (elements.serverFilter.value) url.searchParams.set('server', elements.serverFilter.value);
   else url.searchParams.delete('server');
 
-  const selectedCommand = commands.find((command) => command.path === selectedFamilyPath());
-  const selectedFeature = automaticFeatures.find((feature) => feature.key === selectedFeatureKey());
-  if (selectedCommand && commandMatchesServer(selectedCommand)) renderFamily(selectedCommand);
-  else if (selectedFeature && featureMatchesServer(selectedFeature)) renderFeature(selectedFeature);
-  else {
-    url.searchParams.delete('family');
-    url.searchParams.delete('feature');
-    url.hash = '';
-    renderIndex();
-  }
-  window.history.replaceState(routeState(), '', `${url.pathname}${url.search}${url.hash}`);
-  renderNavigationAtCurrentScroll();
+  navigateWithinDocumentation(`${url.pathname}${url.search}${url.hash}`);
 });
 elements.navToggle.addEventListener('click', () => {
   const open = elements.navPanel.classList.toggle('nav-panel--open');
   elements.navToggle.setAttribute('aria-expanded', open.toString());
+  if (open) elements.search.focus();
 });
+
+function dismissNavigation() {
+  closeNavigation();
+  elements.navToggle.focus();
+}
+
+document.querySelector('#nav-close').addEventListener('click', dismissNavigation);
+function closeOutsideNavigation(event) {
+  if (elements.navToggle.getAttribute('aria-expanded') === 'true' &&
+      !elements.navPanel.contains(event.target) && !elements.navToggle.contains(event.target)) {
+    closeNavigation();
+  }
+}
+
+document.addEventListener('focusin', closeOutsideNavigation);
+document.addEventListener('click', closeOutsideNavigation);
+window.matchMedia?.('(max-width: 50rem)').addEventListener('change', closeNavigation);
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') closeNavigation();
+  if (event.key === 'Escape' && elements.navToggle.getAttribute('aria-expanded') === 'true') {
+    event.preventDefault();
+    dismissNavigation();
+  }
 });
 document.addEventListener('click', (event) => {
   const link = event.target.closest?.('a[data-documentation-route]');
