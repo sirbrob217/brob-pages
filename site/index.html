@@ -3,72 +3,102 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#111827">
-    <meta
-      name="description"
-      content="Reference documentation for Ulfgar Bot commands and automatic features."
-    >
-    <title>Ulfgar Bot Reference</title>
+    <meta name="theme-color" content="#0a0d10">
+    <meta name="description" content="Benjamin Robinson's development projects and gaming communities. Explore Ulfgar-Bot, Discord automation, World of Warcraft, and Kingshot.">
+    <meta property="og:title" content="Benjamin Robinson · Development & Communities">
+    <meta property="og:description" content="Benjamin Robinson’s development projects for Discord, World of Warcraft, and Kingshot.">
+    <meta property="og:type" content="website">
+    <title>Benjamin Robinson · Development &amp; Communities</title>
     <link rel="icon" type="image/png" href="assets/PFP.png">
     <link rel="stylesheet" href="assets/styles.css">
-    <script src="assets/app.js" defer></script>
+    <script src="assets/legacy-reference.js"></script>
   </head>
-  <body>
-    <a class="skip-link" href="#content">Skip to documentation</a>
-
-    <aside class="nav-panel" aria-label="Documentation index">
-      <header class="nav-header">
-        <a class="project-name" href="./">Ulfgar Bot</a>
-        <span id="nav-version">Documentation</span>
-      </header>
-
-      <div class="nav-tabs" aria-hidden="true">
-        <strong>Reference Index</strong>
-      </div>
-
-      <div class="nav-search">
-        <label for="family-search">Search:</label>
-        <input id="family-search" type="search" autocomplete="off">
-      </div>
-
-      <div class="nav-filter">
-        <label for="server-filter">Available on:</label>
-        <select id="server-filter">
-          <option value="">All servers</option>
-        </select>
-      </div>
-
-      <nav>
-        <ul id="family-list" class="family-list" aria-busy="true"></ul>
+  <body class="home-page">
+    <a class="skip-link" href="#main">Skip to Content</a>
+    <header class="site-header">
+      <a class="site-brand" href="./"><img class="home-logo" src="assets/PFP.png" alt="" width="40" height="40"><span class="site-identity">Benjamin Robinson<span class="site-subtitle">Developer</span></span></a>
+      <nav class="site-navigation" aria-label="Main navigation">
+        <a href="./" aria-current="page">Home</a>
+        <a href="development/">Development</a>
+        <a href="wow/">WoW</a>
+        <a href="kingshot/">Kingshot</a>
+        <a href="ulfgar-bot/">Bot Reference</a>
       </nav>
-    </aside>
+    </header>
 
-    <div class="document-panel">
-      <header class="toolbar">
-        <div id="breadcrumb" class="breadcrumb">
-          <a href="./">Index</a>
+    <main id="main" class="home-content" tabindex="-1">
+      <section class="home-hero" aria-labelledby="intro-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Developer. Raider. Builder.</p>
+          <h1 id="intro-title">Benjamin <span>Robinson</span></h1>
+          <p class="hero-intro">Building tools for gaming communities, from Warcraft dungeon group signups to Kingshot alliance planning.</p>
+          <div class="home-actions">
+            <a class="button-link" href="development/">Explore Projects</a>
+            <a class="text-link" href="https://github.com/sirbrob217">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false">
-          Documentation
-        </button>
-      </header>
+        <img class="warband-portrait" src="assets/wow/warband-portrait.webp" width="1800" height="776" alt="Four armored Warband characters in a blue-lit hall" fetchpriority="high">
+      </section>
 
-      <main id="content" tabindex="-1">
-        <section id="loading-state" class="notice">
-          <h1>Loading documentation…</h1>
-        </section>
-
-        <section id="error-state" class="notice notice--error" hidden>
-          <h1>The documentation could not be loaded</h1>
-          <p>Please refresh the page or report the problem in the site repository.</p>
-        </section>
-
-        <article id="documentation" hidden></article>
-      </main>
-
-      <footer>
-        <p id="footer-version">Generated Ulfgar Bot documentation</p>
-      </footer>
-    </div>
+      <section id="work" class="home-section" aria-labelledby="work-title">
+        <div class="section-heading"><h2 id="work-title">Featured Projects</h2></div>
+        <div class="featured-work">
+          <article>
+            <a class="project-icon" href="assets/brand/ulfgar-glitch.gif" aria-label="View animated Ulfgar-Bot logo (GIF)">
+              <img src="assets/brand/ulfgar-mark.webp" width="80" height="80" alt="White Ulfgar-Bot emblem">
+            </a>
+            <p class="eyebrow">Ruby / Discord</p>
+            <h3>Ulfgar-Bot</h3>
+            <p>Ulfgar-Bot helps gaming groups manage <a href="ulfgar-bot/?family=recurring_event">recurring events</a>, send <a href="ulfgar-bot/?family=reminder">personal reminders</a>, and fill dungeon groups directly in Discord.</p>
+            <a class="text-link" href="ulfgar-bot/">Browse the Bot Reference <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="kingshot-story">
+            <svg class="project-icon" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+              <path d="M40 5 70 17v24q0 17-30 34Q10 58 10 41V17Z"/>
+              <path d="M23 51h34M26 51V36l-3-4v-8h7v5h6v-5h8v5h6v-5h7v8l-3 4v15M35 51v-7a5 5 0 0 1 10 0v7M40 56v5"/>
+            </svg>
+            <p class="eyebrow">Web App / Alliance Planning</p>
+            <h3>Kingshot Command Center</h3>
+            <p>This web app helps the alliance plan troop marches, coordinate Bear Hunt, and prepare for Kingdom vs. Kingdom.</p>
+            <a class="text-link" href="https://kingshot-command-center.iamme217.chatgpt.site/">Launch Command Center <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+        <div class="source-callout">
+          <div><h3>Development Workflow</h3><p>Benjamin uses Codex to help write, review, and test code. His Ruby work includes the Ulfgar-Bot Discord bot and Ulfgar-Bot’s <a href="wow/">Warcraft</a> and <a href="kingshot/">Kingshot</a> integrations.</p></div>
+          <a class="text-link" href="development/">Full Project Catalog →</a>
+        </div>
+      </section>
+      <section id="wow-projects" class="home-section" aria-labelledby="wow-projects-title">
+        <div class="section-heading"><h2 id="wow-projects-title">World of Warcraft Projects</h2></div>
+        <div class="wow-gallery">
+          <a class="wow-project-card wow-lime" href="WarbandTracker/">
+            <img src="assets/wow/tracker-appearances.webp" width="1315" height="774" alt="" loading="lazy" decoding="async">
+            <div><h3>Warband Tracker</h3><p>Track Vault progress, weekly profession quests, and seasonal armor appearances in-game.</p></div>
+          </a>
+          <a class="wow-project-card wow-violet" href="WoWUtils/">
+            <img src="assets/wow/mythic-sets-season-2.webp" width="1800" height="1012" alt="" loading="lazy" decoding="async">
+            <div><h3>WoW Utilities</h3><p>Chart seasonal collection progress and compile weekly Great Vault screenshots.</p></div>
+          </a>
+        </div>
+      </section>
+      <section class="home-section community-section" aria-labelledby="community-title">
+        <div class="section-heading"><h2 id="community-title">Gaming Communities</h2></div>
+        <div class="community-grid">
+          <article id="wow" class="community-story" aria-labelledby="wow-title">
+            <p class="eyebrow">World of Warcraft</p><h3 id="wow-title">Eternal Defiance</h3>
+            <p>Guild members use Discord to see who’s joining a dungeon, which roles are open, and who can craft a last-minute upgrade.</p>
+            <a class="text-link" href="wow/">Explore World of Warcraft <span aria-hidden="true">→</span></a>
+            <a class="text-link journal-shortcut" href="raid-journal/">Raid Journal</a>
+          </article>
+          <article id="kingshot" class="community-story kingshot-story" aria-labelledby="kingshot-title">
+            <p class="eyebrow">Kingshot</p><h3 id="kingshot-title">Kingdom #2496</h3>
+            <p>The alliance uses <a href="https://kingshot-command-center.iamme217.chatgpt.site/">Kingshot Command Center</a> to plan marches and <a href="ulfgar-bot/?feature=kingshot-quick-guides&amp;server=noactualplan-2496">quick guides</a> to share event strategies in Discord.</p>
+            <a class="text-link" href="kingshot/">Explore Kingshot <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </section>
+      <section class="home-closing" aria-labelledby="github-title"><div><p class="eyebrow">Keep Exploring</p><h2 id="github-title">More on GitHub.</h2><p>Browse Benjamin’s repositories and follow his latest work.</p></div><a class="button-link" href="https://github.com/sirbrob217">Visit GitHub Profile <span aria-hidden="true">↗</span></a></section>
+    </main>
+    <footer class="site-footer"><p>Benjamin Robinson <span aria-hidden="true">/</span> Development &amp; Communities</p><a href="ulfgar-bot/">Ulfgar-Bot Reference</a><a href="https://github.com/sirbrob217">GitHub</a><a href="https://github.com/sirbrob217/brob-pages">Site Source</a></footer>
   </body>
 </html>

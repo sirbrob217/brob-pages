@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from": "v3.3.1",
+  "generated_from": "v3.4.0 Preview",
   "features": [
     {
       "key": "ambient-responses",
@@ -42,20 +42,9 @@
       "category": "Games",
       "description": "Offers opt-in daily Arena reminders before reset.",
       "details": "Use the Arena channel controls to receive a DM at 23:50 UTC, ten minutes before daily reset at 00:00 UTC, or to stop reminders.",
-      "availability": "Configured Discord destinations",
+      "availability": "NoActualPlan#2496",
       "server_keys": [
-        "all-installed-servers"
-      ]
-    },
-    {
-      "key": "kingshot-canonical-placements",
-      "name": "Kingshot canonical placements",
-      "category": "Games",
-      "description": "Maintains a color-coded map of canonical NAP bear-trap city destinations.",
-      "details": "Refreshes every six hours. The attached thread groups destination coordinates by trap and city name into game-chat-sized messages, including blockers and a suggested move order. Yellow destinations group non-rally players near the HQ, outside the trap buffers. Their moves join Step 1, with stable assignments and terrain checks.",
-      "availability": "Configured Discord destinations",
-      "server_keys": [
-        "all-installed-servers"
+        "noactualplan-2496"
       ]
     },
     {
@@ -64,9 +53,9 @@
       "category": "Games",
       "description": "Offers opt-in daily alliance gathering-node rebuild reminders.",
       "details": "Select Remind Me on the gathering reminder post for a daily DM at 00:15 UTC naming the node to rebuild: Great Mill (Bread), Great Sawmill (Wood), Great Quarry (Stone), then Great Iron Mine (Ore). Select Stop Reminders to opt out.",
-      "availability": "Configured Discord destinations",
+      "availability": "NoActualPlan#2496",
       "server_keys": [
-        "all-installed-servers"
+        "noactualplan-2496"
       ]
     },
     {
@@ -75,9 +64,9 @@
       "category": "Games",
       "description": "Posts newly discovered active Kingshot gift codes from Kingshot.net.",
       "details": "When enabled, a maintained parent message lists active codes, and individual announcements link to availability and redemption information. Previously unseen codes are announced; individual announcements are removed when codes leave the active list.",
-      "availability": "Configured Discord destinations",
+      "availability": "NoActualPlan#2496",
       "server_keys": [
-        "all-installed-servers"
+        "noactualplan-2496"
       ]
     },
     {
@@ -86,9 +75,31 @@
       "category": "Games",
       "description": "Publishes temporary Kingshot event guides during their UTC event windows.",
       "details": "Enabled destinations receive event scoring references, including Hall of Governors daily priorities. Guides are automatically removed after the event ends.",
-      "availability": "Configured Discord destinations",
+      "availability": "NoActualPlan#2496",
       "server_keys": [
-        "all-installed-servers"
+        "noactualplan-2496"
+      ]
+    },
+    {
+      "key": "kingshot-canonical-placements",
+      "name": "Kingshot live city placements",
+      "category": "Games",
+      "description": "Tracks current city positions against assigned bear-trap destinations with a color-coded map and relocation guidance.",
+      "details": "The live city placements guide compares the latest available map snapshot with assigned destinations around the alliance bear traps. It shows cities in place, open destinations, blocked moves, and unverified positions. The attached thread provides copyable destination coordinates, blocking players, and a suggested move order. Check the displayed last-check time: the tracker refreshes periodically, rather than tracking movement in real time, and may retain an older snapshot when fresh source data is unavailable.",
+      "availability": "NoActualPlan#2496",
+      "server_keys": [
+        "noactualplan-2496"
+      ]
+    },
+    {
+      "key": "kingshot-quick-guides",
+      "name": "Kingshot quick guides",
+      "category": "Games",
+      "description": "Maintains permanent illustrated quick guides and accompanying text references for everyday Kingshot play.",
+      "details": "Browse categorized strategy references covering general play, upgrades, events, heroes, pets, and Kingdom versus Kingdom. Published guides include illustrated summaries and accompanying text-guide threads, with category indexes to help find a topic. Approved content is maintained when guides are refreshed; review-only drafts are not published. These permanent references complement the limited guides, which are available only during their event windows.",
+      "availability": "NoActualPlan#2496",
+      "server_keys": [
+        "noactualplan-2496"
       ]
     },
     {

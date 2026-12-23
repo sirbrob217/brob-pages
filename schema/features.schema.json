@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://sirbrob217.github.io/benjamin-robinson-pages/schema/features.schema.json",
-  "title": "Ulfgar Bot public automatic-feature documentation",
+  "$id": "https://sirbrob217.github.io/brob-pages/schema/features.schema.json",
+  "title": "Ulfgar-Bot public automatic-feature documentation",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "generated_from", "features"],

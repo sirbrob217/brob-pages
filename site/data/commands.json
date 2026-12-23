@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_from": "v3.3.1",
+  "generated_from": "v3.4.0 Preview",
   "server_aliases": [
     {
       "key": "all-installed-servers",
@@ -11,6 +11,11 @@
       "key": "eternal-defiance",
       "alias": "Eternal Defiance",
       "icon": "assets/servers/eternal-defiance.jpg"
+    },
+    {
+      "key": "noactualplan-2496",
+      "alias": "NoActualPlan#2496",
+      "icon": "assets/servers/noactualplan-2496.webp"
     },
     {
       "key": "the-boys",
@@ -752,6 +757,14 @@
               "max_length": 2048
             },
             {
+              "name": "embed_color",
+              "description": "Embed accent in #RRGGBB format",
+              "type": "string",
+              "required": false,
+              "min_length": 7,
+              "max_length": 7
+            },
+            {
               "name": "late_button",
               "description": "Add a Late attendance button (default false)",
               "type": "boolean",
@@ -1282,6 +1295,14 @@
               "max_length": 2048
             },
             {
+              "name": "embed_color",
+              "description": "Embed accent in #RRGGBB format",
+              "type": "string",
+              "required": false,
+              "min_length": 7,
+              "max_length": 7
+            },
+            {
               "name": "late_button",
               "description": "Add a Late attendance button (default false)",
               "type": "boolean",
@@ -1302,6 +1323,12 @@
             {
               "name": "remove_image",
               "description": "Remove the current image",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "remove_embed_color",
+              "description": "Restore the default embed accent",
               "type": "boolean",
               "required": false
             },
@@ -1767,6 +1794,14 @@
               "max_length": 2048
             },
             {
+              "name": "embed_color",
+              "description": "Embed accent in #RRGGBB format",
+              "type": "string",
+              "required": false,
+              "min_length": 7,
+              "max_length": 7
+            },
+            {
               "name": "late_button",
               "description": "Add a Late attendance button (default false)",
               "type": "boolean",
@@ -1787,6 +1822,12 @@
             {
               "name": "remove_image",
               "description": "Remove the inherited image",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "remove_embed_color",
+              "description": "Restore the default embed accent",
               "type": "boolean",
               "required": false
             },

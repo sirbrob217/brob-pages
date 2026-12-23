@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a0d10">
+    <meta name="description" content="Eragon’s raid journal on Stormrage (US). Explore boss kills, historical DPS parses, Warcraft Logs, and raid recordings.">
+    <title>Eragon’s Raid Journal · Benjamin Robinson</title>
+    <link rel="icon" type="image/png" href="../assets/PFP.png">
+    <link rel="stylesheet" href="../assets/styles.css">
+    <script defer src="../assets/raid-catalog.js"></script>
+    <script defer src="../assets/raid-journal.js"></script>
+  </head>
+  <body class="home-page">
+    <a class="skip-link" href="#main">Skip to Content</a>
+    <header class="site-header">
+      <a class="site-brand" href="../"><img class="home-logo" src="../assets/PFP.png" alt="" width="40" height="40"><span class="site-identity">Benjamin Robinson<span class="site-subtitle">Developer</span></span></a>
+      <nav class="site-navigation" aria-label="Main navigation">
+        <a href="../">Home</a>
+        <a href="../development/">Development</a>
+        <a href="../wow/" aria-current="location">WoW</a>
+        <a href="../kingshot/">Kingshot</a>
+        <a href="../ulfgar-bot/">Bot Reference</a>
+      </nav>
+    </header>
+
+    <main id="main" class="home-content portfolio-page wow-hub" tabindex="-1">
+      <header class="journal-heading">
+        <p class="eyebrow"><a href="../wow/">World of Warcraft</a> / Eragon · Stormrage (US)</p>
+        <h1>Raid Journal</h1>
+        <p>Eragon’s first logged kills and best historical DPS parses. The journal includes Heroic and Mythic kills, plus Normal clears for bosses with no higher-difficulty kill.</p>
+        <nav aria-label="Raid profiles and recordings">
+          <a href="https://www.warcraftlogs.com/character/id/17374561">Warcraft Logs Profile ↗</a>
+          <a href="https://www.youtube.com/playlist?list=PLX37VU_CpDdM">YouTube Boss Kills ↗</a>
+          <a href="https://www.twitch.tv/collections/GLzt-oL8thUxvQ">Twitch Collection ↗</a>
+        </nav>
+      </header>
+      <section class="home-section" aria-label="Boss kills and parses">
+        <div id="journal-layout" class="journal-layout" role="group" aria-label="Journal layout" hidden>
+          <button id="journal-view-cards" type="button" aria-pressed="true">Cards</button>
+          <button id="journal-view-table" type="button" aria-pressed="false">Table</button>
+        </div>
+        <div id="raid-journal-content">
+          <noscript>Enable JavaScript to filter kills, or open the Warcraft Logs profile above.</noscript>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><p>Benjamin Robinson <span aria-hidden="true">/</span> Development &amp; Communities</p><a href="../ulfgar-bot/">Ulfgar-Bot Reference</a><a href="https://github.com/sirbrob217">GitHub</a></footer>
+  </body>
+</html>

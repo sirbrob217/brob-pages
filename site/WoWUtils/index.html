@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a0d10">
+    <meta name="description" content="Turn Warband Tracker history into seasonal collection charts and Great Vault screenshots into a weekly collage.">
+    <title>WoW Utilities · Benjamin Robinson</title>
+    <link rel="icon" type="image/png" href="../assets/PFP.png">
+    <link rel="stylesheet" href="../assets/styles.css">
+  </head>
+  <body class="home-page">
+    <a class="skip-link" href="#main">Skip to Content</a>
+    <header class="site-header">
+      <a class="site-brand" href="../"><img class="home-logo" src="../assets/PFP.png" alt="" width="40" height="40"><span class="site-identity">Benjamin Robinson<span class="site-subtitle">Developer</span></span></a>
+      <nav class="site-navigation" aria-label="Main navigation">
+        <a href="../">Home</a>
+        <a href="../development/">Development</a>
+        <a href="../wow/">WoW</a>
+        <a href="../kingshot/">Kingshot</a>
+        <a href="../ulfgar-bot/">Bot Reference</a>
+      </nav>
+    </header>
+
+    <main id="main" class="home-content wow-project" tabindex="-1">
+      <div class="wow-project-intro">
+        <p class="eyebrow">World of Warcraft · Desktop Tools</p>
+        <h1>WoW Utilities</h1>
+        <p>Turn Warband Tracker history into seasonal collection charts and Great Vault screenshots into a weekly collage.</p>
+        <nav class="wow-jump-nav" aria-label="On this page">
+          <a href="#armor-appearance-tracker">Armor Appearance Tracker</a>
+          <a href="#weekly-vault-compiler">Weekly Vault Compiler</a>
+        </nav>
+      </div>
+      <section id="armor-appearance-tracker" class="wow-feature wow-violet" aria-labelledby="armor-appearance-tracker-title">
+        <div class="wow-feature-copy">
+          <h2 id="armor-appearance-tracker-title">Armor Appearance Tracker</h2>
+          <p>The Python chart generator (<code>generate_transmog_progress.py</code>) reads Warband Tracker’s local SavedVariables and plots gear and Mythic appearance completion by class and season.</p>
+        </div>
+        <div class="wow-gallery">
+          <figure class="wow-figure">
+            <a href="../assets/wow/mythic-sets-season-2.webp" aria-label="Open full-size Midnight Season 2 · Curse of Ula’tek">
+              <img src="../assets/wow/mythic-sets-season-2.webp" width="1800" height="1012" alt="Season 2 chart of gear and appearance completion over time for all thirteen classes." decoding="async">
+            </a>
+            <figcaption>Midnight Season 2 · Curse of Ula’tek</figcaption>
+          </figure>
+          <figure class="wow-figure">
+            <a href="../assets/wow/mythic-sets-season-1.webp" aria-label="Open full-size Midnight Season 1">
+              <img src="../assets/wow/mythic-sets-season-1.webp" width="1800" height="1012" alt="Season 1 chart showing all thirteen classes eventually completing their Mythic sets." loading="lazy" decoding="async">
+            </a>
+            <figcaption>Midnight Season 1</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="weekly-vault-compiler" class="wow-feature wow-gold" aria-labelledby="weekly-vault-compiler-title">
+        <div class="wow-feature-copy">
+          <h2 id="weekly-vault-compiler-title">Weekly Vault Compiler</h2>
+          <p>The Python compositor (<code>compile_weekly_vault.py</code>) crops Great Vault screenshots into a dated, class-labeled collage. With Warband Tracker’s marked captures, it can select the latest screenshot per character for the current weekly reset.</p>
+        </div>
+        <figure class="wow-figure">
+          <a href="../assets/wow/weekly-vault-collage.webp" aria-label="Open full-size Great Vault collage · October 20, 2026">
+            <img src="../assets/wow/weekly-vault-collage.webp" width="1800" height="1404" alt="Great Vault reward screenshots for Death Knight, Evoker, Hunter, and Warrior arranged in a class-labeled grid." loading="lazy" decoding="async">
+          </a>
+          <figcaption>Great Vault collage · October 20, 2026</figcaption>
+        </figure>
+      </section>
+      <aside class="wow-related" aria-label="Related project">
+        <a class="text-link" href="../WarbandTracker/">Explore the Warband Tracker Addon</a>
+      </aside>
+    </main>
+    <footer class="site-footer"><p>Benjamin Robinson <span aria-hidden="true">/</span> Development &amp; Communities</p><a href="../ulfgar-bot/">Ulfgar-Bot Reference</a><a href="https://github.com/sirbrob217">GitHub</a></footer>
+  </body>
+</html>
